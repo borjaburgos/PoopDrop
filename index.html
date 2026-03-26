@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoopDrop — Delivering the gift nobody asked for.</title>
+  <meta name="description" content="The world's premier fecal delivery service. Choose your payload. Pick a target. We handle the drop." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💩</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brown: {
+              50: '#fdf8f6',
+              100: '#f2e8e5',
+              200: '#eaddd7',
+              300: '#e6d3c8',
+              400: '#c4a882',
+              500: '#a67c52',
+              600: '#5c4033',
+              700: '#4a3228',
+              800: '#38261e',
+              900: '#2a1c16',
+            },
+            cream: '#fff8f0',
+            'cream-dark': '#f5ece0',
+            'hot-pink': '#ff69b4',
+            'hot-pink-dark': '#e0559e',
+            amber: { 400: '#daa520', 500: '#c4941d' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @keyframes fall {
+      0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-fall { animation: fall linear infinite; }
+    .animate-float { animation: float-gentle 3s ease-in-out infinite; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .faq-answer.open { max-height: 200px; }
+  </style>
+</head>
+<body class="bg-cream text-gray-900 antialiased">
+
+  <!-- ════════════════════ NAVBAR ════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-brown-100 transition-shadow">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-display font-bold text-2xl text-brown-700 flex items-center gap-2">
+        💩 PoopDrop
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <a href="#how" class="hover:text-brown-600 transition-colors">How It Works</a>
+        <a href="#menu" class="hover:text-brown-600 transition-colors">Menu</a>
+        <a href="#pricing" class="hover:text-brown-600 transition-colors">Build a Drop</a>
+        <a href="#faq" class="hover:text-brown-600 transition-colors">FAQ</a>
+      </div>
+      <a href="#pricing" class="bg-brown-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-brown-700 transition-colors">
+        Drop It Now
+      </a>
+    </div>
+  </nav>
+
+  <!-- ════════════════════ HERO ════════════════════ -->
+  <section class="relative min-h-[90vh] flex items-center justify-center pt-16 overflow-hidden">
+    <!-- Falling poops background -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true" id="poop-rain"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <div class="inline-block mb-6 px-4 py-1.5 bg-brown-100 text-brown-600 rounded-full text-sm font-medium">
+        Now delivering in all 50 states 🇺🇸
+      </div>
+      <h1 class="font-display text-5xl md:text-7xl font-bold text-brown-800 leading-tight mb-6">
+        Send Sh*t to Anyone.<br />
+        <span class="text-hot-pink">Anywhere.</span>
+        <span class="text-amber-400">Anytime.</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+        The world's premier fecal delivery service. Choose your payload. Pick a target. We handle the drop.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        <a href="#pricing" class="bg-hot-pink text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-hot-pink-dark transition-colors shadow-lg shadow-hot-pink/25">
+          Build Your Drop →
+        </a>
+        <a href="#how" class="border-2 border-brown-200 text-brown-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-brown-50 transition-colors">
+          See How It Works
+        </a>
+      </div>
+      <div class="flex flex-wrap justify-center gap-8 text-sm text-gray-500">
+        <span class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-green-400"></span>
+          10,000+ Drops Delivered
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-green-400"></span>
+          100% Anonymous
+        </span>
+        <span class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-green-400"></span>
+          Satisfaction Guaranteed*
+        </span>
+      </div>
+      <p class="mt-3 text-xs text-gray-400">
+        *We guarantee delivery. We do not guarantee the recipient's satisfaction.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════ LOGOS / SOCIAL PROOF BAR ════════════════════ -->
+  <section class="py-10 bg-white border-y border-brown-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-center text-sm text-gray-400 mb-6 uppercase tracking-widest">As seen on</p>
+      <div class="flex flex-wrap justify-center items-center gap-10 text-gray-300 text-2xl font-display font-bold">
+        <span>TechCrunch</span>
+        <span>Vice</span>
+        <span>The Verge</span>
+        <span>BuzzFeed</span>
+        <span>Reddit</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ HOW IT WORKS ════════════════════ -->
+  <section id="how" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-brown-800 mb-4">How It Works</h2>
+        <p class="text-lg text-gray-500 max-w-xl mx-auto">
+          Three simple steps to ruin someone's day. Takes less than 2 minutes.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="relative bg-cream rounded-2xl p-8 text-center group hover:shadow-lg transition-shadow">
+          <span class="absolute top-4 right-4 font-display text-5xl font-bold text-brown-100 group-hover:text-brown-200 transition-colors">01</span>
+          <span class="text-5xl mb-6 block">💩</span>
+          <h3 class="font-display text-xl font-bold text-brown-700 mb-3">Pick Your Poop</h3>
+          <p class="text-gray-500 leading-relaxed">Choose from 6 premium sources — chicken to human — and select your quantity tier.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="relative bg-cream rounded-2xl p-8 text-center group hover:shadow-lg transition-shadow">
+          <span class="absolute top-4 right-4 font-display text-5xl font-bold text-brown-100 group-hover:text-brown-200 transition-colors">02</span>
+          <span class="text-5xl mb-6 block">📍</span>
+          <h3 class="font-display text-xl font-bold text-brown-700 mb-3">Set the Target</h3>
+          <p class="text-gray-500 leading-relaxed">Enter a delivery address or drop a pin anywhere on the map. Precision targeting.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="relative bg-cream rounded-2xl p-8 text-center group hover:shadow-lg transition-shadow">
+          <span class="absolute top-4 right-4 font-display text-5xl font-bold text-brown-100 group-hover:text-brown-200 transition-colors">03</span>
+          <span class="text-5xl mb-6 block">🚀</span>
+          <h3 class="font-display text-xl font-bold text-brown-700 mb-3">Choose Your Drop</h3>
+          <p class="text-gray-500 leading-relaxed">Hand delivery, biohazard mail, or drone airdrop. We handle the rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ THE POOP MENU ════════════════════ -->
+  <section id="menu" class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-brown-800 mb-4">The Poop Menu</h2>
+        <p class="text-lg text-gray-500 max-w-xl mx-auto">Ethically sourced. Farm-to-doorstep. Choose your weapon.</p>
+      </div>
+
+      <!-- Shit types grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 hover:border-brown-300 hover:shadow-md transition-all group">
+          <div class="flex items-start justify-between mb-4">
+            <span class="text-4xl group-hover:animate-float">🐔</span>
+            <span class="font-display text-2xl font-bold text-brown-600">$9.99<span class="text-sm font-normal text-gray-400">/lb</span></span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-700 mb-1">Chicken</h3>
+          <p class="text-sm text-gray-500">Small but mighty. Smells like revenge.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 hover:border-brown-300 hover:shadow-md transition-all group">
+          <div class="flex items-start justify-between mb-4">
+            <span class="text-4xl group-hover:animate-float">🐕</span>
+            <span class="font-display text-2xl font-bold text-brown-600">$14.99<span class="text-sm font-normal text-gray-400">/lb</span></span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-700 mb-1">Dog</h3>
+          <p class="text-sm text-gray-500">A neighborhood classic.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 hover:border-brown-300 hover:shadow-md transition-all group">
+          <div class="flex items-start justify-between mb-4">
+            <span class="text-4xl group-hover:animate-float">🐴</span>
+            <span class="font-display text-2xl font-bold text-brown-600">$19.99<span class="text-sm font-normal text-gray-400">/lb</span></span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-700 mb-1">Horse</h3>
+          <p class="text-sm text-gray-500">Go big or go home.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 hover:border-brown-300 hover:shadow-md transition-all group">
+          <div class="flex items-start justify-between mb-4">
+            <span class="text-4xl group-hover:animate-float">🐄</span>
+            <span class="font-display text-2xl font-bold text-brown-600">$24.99<span class="text-sm font-normal text-gray-400">/lb</span></span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-700 mb-1">Cow</h3>
+          <p class="text-sm text-gray-500">Farm-fresh and unforgettable.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 hover:border-brown-300 hover:shadow-md transition-all group">
+          <div class="flex items-start justify-between mb-4">
+            <span class="text-4xl group-hover:animate-float">🐘</span>
+            <span class="font-display text-2xl font-bold text-brown-600">$39.99<span class="text-sm font-normal text-gray-400">/lb</span></span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-700 mb-1">Elephant</h3>
+          <p class="text-sm text-gray-500">For when you really mean it.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 hover:border-hot-pink hover:shadow-md transition-all group relative overflow-hidden">
+          <div class="absolute top-3 right-3 bg-hot-pink text-white text-xs font-bold px-2 py-0.5 rounded-full">PREMIUM</div>
+          <div class="flex items-start justify-between mb-4">
+            <span class="text-4xl group-hover:animate-float">🧑</span>
+            <span class="font-display text-2xl font-bold text-hot-pink">$99.99<span class="text-sm font-normal text-gray-400">/lb</span></span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-700 mb-1">Human</h3>
+          <p class="text-sm text-gray-500">The ultimate power move. Don't ask where we source it.</p>
+        </div>
+      </div>
+
+      <!-- Delivery methods -->
+      <h3 class="font-display text-2xl font-bold text-brown-800 text-center mb-8">Delivery Methods</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 text-center hover:shadow-md transition-shadow">
+          <span class="text-4xl mb-4 block">🤲</span>
+          <h4 class="font-display text-lg font-bold text-brown-700 mb-1">Hand Drop</h4>
+          <p class="font-display text-2xl font-bold text-hot-pink mb-3">$19.99</p>
+          <p class="text-sm text-gray-500">Delivered by a professional dropper. Discreet. Swift. Devastating.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 text-center hover:shadow-md transition-shadow">
+          <span class="text-4xl mb-4 block">📦</span>
+          <h4 class="font-display text-lg font-bold text-brown-700 mb-1">PoopMail</h4>
+          <p class="font-display text-2xl font-bold text-hot-pink mb-3">$29.99</p>
+          <p class="text-sm text-gray-500">Sealed biohazard-compliant package. Arrives in 3–5 business days.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 text-center hover:shadow-md transition-shadow relative overflow-hidden">
+          <div class="absolute top-3 right-3 bg-amber-400 text-white text-xs font-bold px-2 py-0.5 rounded-full">POPULAR</div>
+          <span class="text-4xl mb-4 block">🚁</span>
+          <h4 class="font-display text-lg font-bold text-brown-700 mb-1">AirDrop</h4>
+          <p class="font-display text-2xl font-bold text-hot-pink mb-3">$79.99</p>
+          <p class="text-sm text-gray-500">Precision drone payload from above. GPS-targeted. Maximum spectacle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ BUILD YOUR DROP (CONFIGURATOR) ════════════════════ -->
+  <section id="pricing" class="py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-brown-800 mb-4">Build Your Drop</h2>
+        <p class="text-lg text-gray-500 max-w-xl mx-auto">Configure your perfect payload. Real-time pricing, no surprises.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Config panel -->
+        <div class="lg:col-span-2 space-y-10">
+
+          <!-- Step 1: Shit type -->
+          <div>
+            <h3 class="font-display text-lg font-bold text-brown-700 mb-4">
+              <span class="text-hot-pink mr-2">1.</span> Pick Your Poop
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="shit-selector">
+              <button onclick="selectShit('chicken', 9.99)" data-id="chicken" class="shit-btn p-4 rounded-xl border-2 border-brown-100 text-left transition-all hover:border-brown-300">
+                <span class="text-2xl">🐔</span>
+                <div class="font-semibold text-sm mt-1">Chicken</div>
+                <div class="text-xs text-gray-500">$9.99/lb</div>
+              </button>
+              <button onclick="selectShit('dog', 14.99)" data-id="dog" class="shit-btn p-4 rounded-xl border-2 border-hot-pink bg-pink-50 shadow-sm text-left transition-all">
+                <span class="text-2xl">🐕</span>
+                <div class="font-semibold text-sm mt-1">Dog</div>
+                <div class="text-xs text-gray-500">$14.99/lb</div>
+              </button>
+              <button onclick="selectShit('horse', 19.99)" data-id="horse" class="shit-btn p-4 rounded-xl border-2 border-brown-100 text-left transition-all hover:border-brown-300">
+                <span class="text-2xl">🐴</span>
+                <div class="font-semibold text-sm mt-1">Horse</div>
+                <div class="text-xs text-gray-500">$19.99/lb</div>
+              </button>
+              <button onclick="selectShit('cow', 24.99)" data-id="cow" class="shit-btn p-4 rounded-xl border-2 border-brown-100 text-left transition-all hover:border-brown-300">
+                <span class="text-2xl">🐄</span>
+                <div class="font-semibold text-sm mt-1">Cow</div>
+                <div class="text-xs text-gray-500">$24.99/lb</div>
+              </button>
+              <button onclick="selectShit('elephant', 39.99)" data-id="elephant" class="shit-btn p-4 rounded-xl border-2 border-brown-100 text-left transition-all hover:border-brown-300">
+                <span class="text-2xl">🐘</span>
+                <div class="font-semibold text-sm mt-1">Elephant</div>
+                <div class="text-xs text-gray-500">$39.99/lb</div>
+              </button>
+              <button onclick="selectShit('human', 99.99)" data-id="human" class="shit-btn p-4 rounded-xl border-2 border-brown-100 text-left transition-all hover:border-brown-300">
+                <span class="text-2xl">🧑</span>
+                <div class="font-semibold text-sm mt-1">Human</div>
+                <div class="text-xs text-gray-500">$99.99/lb</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Quantity -->
+          <div>
+            <h3 class="font-display text-lg font-bold text-brown-700 mb-4">
+              <span class="text-hot-pink mr-2">2.</span> Choose Your Quantity
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="qty-selector">
+              <button onclick="selectQty('nudge', 1, 1)" data-id="nudge" class="qty-btn p-4 rounded-xl border-2 border-hot-pink bg-pink-50 shadow-sm text-center transition-all">
+                <div class="font-bold text-lg">1 lb</div>
+                <div class="text-xs text-gray-500">The Nudge</div>
+              </button>
+              <button onclick="selectQty('statement', 5, 0.9)" data-id="statement" class="qty-btn p-4 rounded-xl border-2 border-brown-100 text-center transition-all hover:border-brown-300">
+                <div class="font-bold text-lg">5 lbs</div>
+                <div class="text-xs text-gray-500">The Statement</div>
+                <span class="inline-block mt-1 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">10% off</span>
+              </button>
+              <button onclick="selectQty('avalanche', 20, 0.8)" data-id="avalanche" class="qty-btn p-4 rounded-xl border-2 border-brown-100 text-center transition-all hover:border-brown-300">
+                <div class="font-bold text-lg">20 lbs</div>
+                <div class="text-xs text-gray-500">The Avalanche</div>
+                <span class="inline-block mt-1 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">20% off</span>
+              </button>
+              <button onclick="selectQty('apocalypse', 50, 0.7)" data-id="apocalypse" class="qty-btn p-4 rounded-xl border-2 border-brown-100 text-center transition-all hover:border-brown-300">
+                <div class="font-bold text-lg">50 lbs</div>
+                <div class="text-xs text-gray-500">The Apocalypse</div>
+                <span class="inline-block mt-1 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">30% off</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Delivery -->
+          <div>
+            <h3 class="font-display text-lg font-bold text-brown-700 mb-4">
+              <span class="text-hot-pink mr-2">3.</span> Delivery Method
+            </h3>
+            <div class="grid sm:grid-cols-3 gap-3" id="delivery-selector">
+              <button onclick="selectDelivery('hand', 19.99, '🤲 Hand Drop')" data-id="hand" class="del-btn p-4 rounded-xl border-2 border-hot-pink bg-pink-50 shadow-sm text-center transition-all">
+                <span class="text-2xl block mb-1">🤲</span>
+                <div class="font-semibold text-sm">Hand Drop</div>
+                <div class="text-xs text-gray-500">$19.99</div>
+              </button>
+              <button onclick="selectDelivery('mail', 29.99, '📦 PoopMail')" data-id="mail" class="del-btn p-4 rounded-xl border-2 border-brown-100 text-center transition-all hover:border-brown-300">
+                <span class="text-2xl block mb-1">📦</span>
+                <div class="font-semibold text-sm">PoopMail</div>
+                <div class="text-xs text-gray-500">$29.99</div>
+              </button>
+              <button onclick="selectDelivery('drone', 79.99, '🚁 AirDrop')" data-id="drone" class="del-btn p-4 rounded-xl border-2 border-brown-100 text-center transition-all hover:border-brown-300">
+                <span class="text-2xl block mb-1">🚁</span>
+                <div class="font-semibold text-sm">AirDrop</div>
+                <div class="text-xs text-gray-500">$79.99</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Add-ons -->
+          <div>
+            <h3 class="font-display text-lg font-bold text-brown-700 mb-4">
+              <span class="text-hot-pink mr-2">4.</span> Add-Ons
+            </h3>
+            <div class="space-y-2" id="addon-list">
+              <label class="addon-label flex items-center justify-between p-3 rounded-xl border-2 border-brown-100 cursor-pointer transition-all hover:border-brown-300">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" value="9.99" data-name="Glitter Bomb Combo" onchange="updateAddons()" class="addon-cb w-4 h-4 accent-pink-500" />
+                  <span class="font-medium text-sm">Glitter Bomb Combo</span>
+                </div>
+                <span class="text-sm text-gray-500">+$9.99</span>
+              </label>
+              <label class="addon-label flex items-center justify-between p-3 rounded-xl border-2 border-brown-100 cursor-pointer transition-all hover:border-brown-300">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" value="4.99" data-name="Anonymous Note" onchange="updateAddons()" class="addon-cb w-4 h-4 accent-pink-500" />
+                  <span class="font-medium text-sm">Anonymous Note</span>
+                </div>
+                <span class="text-sm text-gray-500">+$4.99</span>
+              </label>
+              <label class="addon-label flex items-center justify-between p-3 rounded-xl border-2 border-brown-100 cursor-pointer transition-all hover:border-brown-300">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" value="14.99" data-name="Photo Confirmation" onchange="updateAddons()" class="addon-cb w-4 h-4 accent-pink-500" />
+                  <span class="font-medium text-sm">Photo Confirmation</span>
+                </div>
+                <span class="text-sm text-gray-500">+$14.99</span>
+              </label>
+              <label class="addon-label flex items-center justify-between p-3 rounded-xl border-2 border-brown-100 cursor-pointer transition-all hover:border-brown-300">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" value="29.99" data-name="Rush Delivery" onchange="updateAddons()" class="addon-cb w-4 h-4 accent-pink-500" />
+                  <span class="font-medium text-sm">Rush Delivery</span>
+                </div>
+                <span class="text-sm text-gray-500">+$29.99</span>
+              </label>
+              <label class="addon-label flex items-center justify-between p-3 rounded-xl border-2 border-brown-100 cursor-pointer transition-all hover:border-brown-300">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" value="7.99" data-name="Gift Wrapping" onchange="updateAddons()" class="addon-cb w-4 h-4 accent-pink-500" />
+                  <span class="font-medium text-sm">Gift Wrapping</span>
+                </div>
+                <span class="text-sm text-gray-500">+$7.99</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Price summary card -->
+        <div class="lg:col-span-1">
+          <div class="sticky top-24 bg-brown-800 text-white rounded-2xl p-6 shadow-xl" id="summary-card">
+            <h3 class="font-display text-xl font-bold mb-6">Order Summary</h3>
+
+            <div class="space-y-3 text-sm" id="summary-lines">
+              <div class="flex justify-between">
+                <span class="text-brown-300" id="sum-shit">🐕 Dog x 1 lb</span>
+                <span id="sum-shit-price">$14.99</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-brown-300" id="sum-delivery">🤲 Hand Drop</span>
+                <span id="sum-delivery-price">$19.99</span>
+              </div>
+              <div id="sum-addons"></div>
+            </div>
+
+            <div class="border-t border-brown-600 mt-6 pt-4">
+              <div class="flex justify-between items-end">
+                <span class="text-brown-300 text-sm">Total</span>
+                <span class="font-display text-3xl font-bold" id="sum-total">$34.98</span>
+              </div>
+            </div>
+
+            <button class="w-full mt-6 bg-hot-pink text-white py-4 rounded-xl font-bold text-lg hover:bg-hot-pink-dark transition-colors shadow-lg shadow-hot-pink/25 active:scale-[0.98]" onclick="alert('Coming soon! We\'re currently in stealth mode. 💩')">
+              Confirm the Drop 💩
+            </button>
+
+            <p class="text-center text-xs text-brown-400 mt-4">100% anonymous. No refunds. No mercy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ TESTIMONIALS ════════════════════ -->
+  <section class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-brown-800 mb-4">Reviews From Satisfied Senders</h2>
+        <p class="text-lg text-gray-500">Don't take our word for it. Take theirs.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 shadow-sm">
+          <div class="flex gap-1 mb-4 text-amber-400 text-lg">★★★★★</div>
+          <p class="text-gray-700 text-sm leading-relaxed mb-4">"Sent 20 lbs of horse to my ex's front porch. Best $55 I ever spent."</p>
+          <div class="text-xs text-gray-400">— Anonymous, TX</div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 shadow-sm">
+          <div class="flex gap-1 mb-4 text-amber-400 text-lg">★★★★★</div>
+          <p class="text-gray-700 text-sm leading-relaxed mb-4">"The drone delivery was cinematic. My neighbor still talks about it."</p>
+          <div class="text-xs text-gray-400">— Jake R., FL</div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 shadow-sm">
+          <div class="flex gap-1 mb-4 text-amber-400 text-lg">★★★★★</div>
+          <p class="text-gray-700 text-sm leading-relaxed mb-4">"I went with the Human tier for my boss. No regrets."</p>
+          <div class="text-xs text-gray-400">— Definitely Not An Employee, CA</div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-brown-100 shadow-sm">
+          <div class="flex gap-1 mb-4 text-amber-400 text-lg">★★★★★</div>
+          <p class="text-gray-700 text-sm leading-relaxed mb-4">"Gift wrapping was a nice touch. Really elevated the experience."</p>
+          <div class="text-xs text-gray-400">— Sarah M., NY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ FAQ ════════════════════ -->
+  <section id="faq" class="py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-brown-800 mb-4">Frequently Asked Questions</h2>
+        <p class="text-lg text-gray-500">Everything you need to know before you drop.</p>
+      </div>
+      <div class="space-y-3" id="faq-list">
+        <div class="border border-brown-100 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-cream/50 transition-colors">
+            <span class="font-semibold text-brown-700">Is this legal?</span>
+            <span class="text-xl text-brown-400 transition-transform duration-200 faq-icon">+</span>
+          </button>
+          <div class="faq-answer px-5 text-gray-500 text-sm leading-relaxed">
+            <p class="pb-5">We operate within all local ordinances regarding organic material delivery. Our legal team is… working on it.</p>
+          </div>
+        </div>
+        <div class="border border-brown-100 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-cream/50 transition-colors">
+            <span class="font-semibold text-brown-700">Is it really real poop?</span>
+            <span class="text-xl text-brown-400 transition-transform duration-200 faq-icon">+</span>
+          </button>
+          <div class="faq-answer px-5 text-gray-500 text-sm leading-relaxed">
+            <p class="pb-5">100% authentic, ethically sourced, farm-to-doorstep fecal matter. We partner with local farms and sanctuaries.</p>
+          </div>
+        </div>
+        <div class="border border-brown-100 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-cream/50 transition-colors">
+            <span class="font-semibold text-brown-700">Can I send it anonymously?</span>
+            <span class="text-xl text-brown-400 transition-transform duration-200 faq-icon">+</span>
+          </button>
+          <div class="faq-answer px-5 text-gray-500 text-sm leading-relaxed">
+            <p class="pb-5">Absolutely. We'll never reveal your identity. Pinky promise. All orders are 100% anonymous by default.</p>
+          </div>
+        </div>
+        <div class="border border-brown-100 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-cream/50 transition-colors">
+            <span class="font-semibold text-brown-700">What if it's delivered to the wrong address?</span>
+            <span class="text-xl text-brown-400 transition-transform duration-200 faq-icon">+</span>
+          </button>
+          <div class="faq-answer px-5 text-gray-500 text-sm leading-relaxed">
+            <p class="pb-5">Then someone else's day just got worse. We offer re-drops at 50% off.</p>
+          </div>
+        </div>
+        <div class="border border-brown-100 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-cream/50 transition-colors">
+            <span class="font-semibold text-brown-700">Do you ship internationally?</span>
+            <span class="text-xl text-brown-400 transition-transform duration-200 faq-icon">+</span>
+          </button>
+          <div class="faq-answer px-5 text-gray-500 text-sm leading-relaxed">
+            <p class="pb-5">Currently US only. Global domination is on the roadmap for Q3 2026.</p>
+          </div>
+        </div>
+        <div class="border border-brown-100 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-cream/50 transition-colors">
+            <span class="font-semibold text-brown-700">Is the drone delivery real?</span>
+            <span class="text-xl text-brown-400 transition-transform duration-200 faq-icon">+</span>
+          </button>
+          <div class="faq-answer px-5 text-gray-500 text-sm leading-relaxed">
+            <p class="pb-5">Yes. FAA-compliant* payload drops from our fleet of custom PoopCopters. Available in select metro areas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ CTA ════════════════════ -->
+  <section class="py-24 bg-brown-800">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">
+        Ready to Make Someone's Day Worse?
+      </h2>
+      <p class="text-xl text-brown-300 mb-10 max-w-2xl mx-auto">
+        Join 10,000+ satisfied senders. Anonymous, fast, and devastatingly effective.
+      </p>
+      <a href="#pricing" class="inline-block bg-hot-pink text-white px-10 py-5 rounded-full text-xl font-bold hover:bg-hot-pink-dark transition-colors shadow-lg shadow-hot-pink/25">
+        Build Your Drop Now →
+      </a>
+    </div>
+  </section>
+
+  <!-- ════════════════════ FOOTER ════════════════════ -->
+  <footer class="bg-brown-900 text-brown-400 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <h3 class="font-display text-xl font-bold text-white mb-4">💩 PoopDrop</h3>
+          <p class="text-sm leading-relaxed">Making the world a sh*ttier place, one drop at a time. Delivering since 2026.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Company</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Legal</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Get the Scoop on the Poop</h4>
+          <p class="text-sm mb-3">Subscribe for drop deals and poop news.</p>
+          <form class="flex gap-2" onsubmit="event.preventDefault(); alert('Subscribed! 💩')">
+            <input type="email" placeholder="you@email.com" class="flex-1 bg-brown-800 border border-brown-700 rounded-lg px-3 py-2 text-sm text-white placeholder:text-brown-500 focus:outline-none focus:border-hot-pink" />
+            <button type="submit" class="bg-hot-pink text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-hot-pink-dark transition-colors">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-brown-800 pt-8 text-center text-xs">
+        <p>&copy; 2026 PoopDrop Inc. All rights reserved. Please poop responsibly.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════ JAVASCRIPT ════════════════════ -->
+  <script>
+    // ─── State ───
+    let state = {
+      shit: { id: 'dog', price: 14.99, emoji: '🐕', name: 'Dog' },
+      qty: { id: 'nudge', lbs: 1, discount: 1 },
+      delivery: { id: 'hand', price: 19.99, label: '🤲 Hand Drop' },
+      addons: [],
+    };
+
+    const shitEmojis = { chicken: '🐔', dog: '🐕', horse: '🐴', cow: '🐄', elephant: '🐘', human: '🧑' };
+    const shitNames = { chicken: 'Chicken', dog: 'Dog', horse: 'Horse', cow: 'Cow', elephant: 'Elephant', human: 'Human' };
+
+    // ─── Selection handlers ───
+    function selectShit(id, price) {
+      state.shit = { id, price, emoji: shitEmojis[id], name: shitNames[id] };
+      document.querySelectorAll('.shit-btn').forEach(b => {
+        const isSelected = b.dataset.id === id;
+        b.className = b.className.replace(/border-hot-pink bg-pink-50 shadow-sm|border-brown-100/g, '');
+        b.classList.add(isSelected ? 'border-hot-pink' : 'border-brown-100');
+        if (isSelected) { b.classList.add('bg-pink-50', 'shadow-sm'); }
+      });
+      updateSummary();
+    }
+
+    function selectQty(id, lbs, discount) {
+      state.qty = { id, lbs, discount };
+      document.querySelectorAll('.qty-btn').forEach(b => {
+        const isSelected = b.dataset.id === id;
+        b.className = b.className.replace(/border-hot-pink bg-pink-50 shadow-sm|border-brown-100/g, '');
+        b.classList.add(isSelected ? 'border-hot-pink' : 'border-brown-100');
+        if (isSelected) { b.classList.add('bg-pink-50', 'shadow-sm'); }
+      });
+      updateSummary();
+    }
+
+    function selectDelivery(id, price, label) {
+      state.delivery = { id, price, label };
+      document.querySelectorAll('.del-btn').forEach(b => {
+        const isSelected = b.dataset.id === id;
+        b.className = b.className.replace(/border-hot-pink bg-pink-50 shadow-sm|border-brown-100/g, '');
+        b.classList.add(isSelected ? 'border-hot-pink' : 'border-brown-100');
+        if (isSelected) { b.classList.add('bg-pink-50', 'shadow-sm'); }
+      });
+      updateSummary();
+    }
+
+    function updateAddons() {
+      state.addons = [];
+      document.querySelectorAll('.addon-cb').forEach(cb => {
+        const label = cb.closest('.addon-label');
+        if (cb.checked) {
+          state.addons.push({ name: cb.dataset.name, price: parseFloat(cb.value) });
+          label.classList.remove('border-brown-100');
+          label.classList.add('border-hot-pink', 'bg-pink-50');
+        } else {
+          label.classList.remove('border-hot-pink', 'bg-pink-50');
+          label.classList.add('border-brown-100');
+        }
+      });
+      updateSummary();
+    }
+
+    // ─── Summary updater ───
+    function updateSummary() {
+      const shitCost = state.shit.price * state.qty.lbs * state.qty.discount;
+      const addonCost = state.addons.reduce((s, a) => s + a.price, 0);
+      const total = shitCost + state.delivery.price + addonCost;
+
+      document.getElementById('sum-shit').textContent =
+        `${state.shit.emoji} ${state.shit.name} x ${state.qty.lbs} lb${state.qty.lbs > 1 ? 's' : ''}`;
+      document.getElementById('sum-shit-price').textContent = `$${shitCost.toFixed(2)}`;
+      document.getElementById('sum-delivery').textContent = state.delivery.label;
+      document.getElementById('sum-delivery-price').textContent = `$${state.delivery.price.toFixed(2)}`;
+
+      // Addon lines
+      const addonsEl = document.getElementById('sum-addons');
+      addonsEl.innerHTML = state.addons.map(a =>
+        `<div class="flex justify-between"><span class="text-brown-300">${a.name}</span><span>$${a.price.toFixed(2)}</span></div>`
+      ).join('');
+
+      document.getElementById('sum-total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    // ─── FAQ toggle ───
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = answer.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(i => { i.style.transform = 'rotate(0deg)'; });
+
+      if (!isOpen) {
+        answer.classList.add('open');
+        icon.style.transform = 'rotate(45deg)';
+      }
+    }
+
+    // ─── Falling poop animation ───
+    (function initPoopRain() {
+      const container = document.getElementById('poop-rain');
+      if (window.innerWidth < 768) return; // Skip on mobile for performance
+      for (let i = 0; i < 12; i++) {
+        const span = document.createElement('span');
+        span.textContent = '💩';
+        span.className = 'absolute animate-fall';
+        span.style.left = `${(i * 8.3) + Math.random() * 5}%`;
+        span.style.animationDelay = `${Math.random() * 8}s`;
+        span.style.animationDuration = `${6 + Math.random() * 6}s`;
+        span.style.fontSize = `${16 + Math.random() * 20}px`;
+        span.style.opacity = `${0.08 + Math.random() * 0.1}`;
+        container.appendChild(span);
+      }
+    })();
+
+    // ─── Navbar shadow on scroll ───
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 20) {
+        nav.classList.add('shadow-sm');
+      } else {
+        nav.classList.remove('shadow-sm');
+      }
+    });
+  </script>
+
+</body>
+</html>
