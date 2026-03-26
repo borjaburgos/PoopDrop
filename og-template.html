@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #38261e 0%, #5c4033 40%, #4a3228 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Subtle grid pattern */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(255,105,180,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(218,165,32,0.08) 0%, transparent 50%);
+    }
+
+    /* Floating poops */
+    .poop {
+      position: absolute;
+      opacity: 0.06;
+      font-size: 60px;
+    }
+    .p1 { top: 40px; left: 60px; font-size: 50px; transform: rotate(-15deg); }
+    .p2 { top: 80px; right: 120px; font-size: 40px; transform: rotate(20deg); }
+    .p3 { bottom: 60px; left: 200px; font-size: 45px; transform: rotate(10deg); }
+    .p4 { bottom: 100px; right: 80px; font-size: 55px; transform: rotate(-25deg); }
+    .p5 { top: 200px; left: 900px; font-size: 35px; transform: rotate(30deg); }
+    .p6 { bottom: 200px; left: 80px; font-size: 30px; transform: rotate(-10deg); }
+    .p7 { top: 300px; right: 200px; font-size: 28px; transform: rotate(15deg); opacity: 0.04; }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 80px;
+    }
+
+    .logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    h1 .pink { color: #ff69b4; }
+    h1 .gold { color: #daa520; }
+
+    .tagline {
+      font-size: 24px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 600;
+      margin-bottom: 40px;
+      letter-spacing: 0.3px;
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.45);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    /* Bottom bar */
+    .bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #ff69b4, #daa520, #ff69b4);
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating poops -->
+  <span class="poop p1">💩</span>
+  <span class="poop p2">💩</span>
+  <span class="poop p3">💩</span>
+  <span class="poop p4">💩</span>
+  <span class="poop p5">💩</span>
+  <span class="poop p6">💩</span>
+  <span class="poop p7">💩</span>
+
+  <div class="content">
+    <div class="logo">💩 PoopDrop</div>
+    <h1>
+      Send Sh*t to Anyone.<br />
+      <span class="pink">Anywhere.</span> <span class="gold">Anytime.</span>
+    </h1>
+    <p class="tagline">The world's premier fecal delivery service.</p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span> Hand Delivery</span>
+      <span class="badge"><span class="dot"></span> PoopMail</span>
+      <span class="badge"><span class="dot"></span> Drone AirDrop</span>
+    </div>
+  </div>
+
+  <div class="bottom-bar"></div>
+</body>
+</html>
